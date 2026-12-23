@@ -131,13 +131,15 @@
     .cart-body { flex: 1; overflow-y: auto; padding: 18px 22px; }
     .cart-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
     .checkout-form { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-warm); display: flex; flex-direction: column; gap: 10px; }
-    .checkout-form input, .checkout-form textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-warm); background: #FFFDF9; font: inherit; }
+    .checkout-form input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-warm); background: #FFFDF9; font: inherit; }
+    .address-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .cart-footer { padding: 16px 22px 20px; background: var(--bg-linen); border-top: 1px solid var(--border-warm); }
     .summary-row, .summary-total { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .summary-total { font-size: 1.2rem; font-weight: 800; color: var(--terracotta-dark); padding-top: 8px; border-top: 1px solid var(--border-warm); }
     .pay-actions { display: grid; gap: 10px; margin-top: 10px; }
     .btn-whatsapp { background: #236B3B; color: #FFF; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; }
     @media (max-width: 860px) { .hero-grid, .media-showcase-grid { grid-template-columns: 1fr; } nav.desktop-nav { display: none; } }
+    @media (max-width: 480px) { .address-row-2 { grid-template-columns: 1fr; } }
     .jar-stage {
       height: 260px !important;
       padding: 10px !important;
@@ -309,7 +311,12 @@
         <form class="checkout-form" id="checkoutForm">
           <input type="text" id="custName" required placeholder="पूरा नाम" />
           <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10 अंकों का फ़ोन नंबर" />
-          <textarea id="custAddress" rows="2" required placeholder="पूरा डिलीवरी पता व पिनकोड"></textarea>
+          <input type="text" id="custAddress1" required placeholder="एड्रेस लाइन 1 (मकान/फ्लैट नं., गली/मोहल्ला)" />
+          <input type="text" id="custAddress2" placeholder="एड्रेस लाइन 2 (कॉलोनी/सेक्टर/शहर)" />
+          <div class="address-row-2">
+            <input type="text" id="custPincode" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" placeholder="पिनकोड (6 अंक)" />
+            <input type="text" id="custLandmark" placeholder="लैंडमार्क (वैकल्पिक)" />
+          </div>
           <div class="pay-actions">
             <button type="submit" class="btn-primary" id="payPhonePeBtn" style="justify-content:center;">PhonePe से पेमेंट करें</button>
             <button type="button" class="btn-whatsapp" id="whatsappOrderBtn">Order on WhatsApp (COD / Direct)</button>
@@ -352,6 +359,22 @@
       const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
       const shipping = subtotal === 0 ? 0 : (subtotal >= 499 ? 0 : 50);
       return { items, subtotal, shipping, total: subtotal + shipping };
+    }
+    function getAddressData() {
+      const line1 = document.getElementById("custAddress1").value.trim();
+      const line2 = document.getElementById("custAddress2").value.trim();
+      const pincode = document.getElementById("custPincode").value.trim();
+      const landmark = document.getElementById("custLandmark").value.trim();
+      const parts = [line1, line2];
+      if (landmark) parts.push(`Landmark: ${landmark}`);
+      if (pincode) parts.push(`PIN: ${pincode}`);
+      return {
+        addressLine1: line1,
+        addressLine2: line2,
+        pincode,
+        landmark,
+        fullAddress: parts.filter(Boolean).join(", ")
+      };
     }
     function renderAll() {
       document.getElementById("catalog").innerHTML = PRODUCTS.map((p) => {
@@ -403,6 +426,7 @@
       e.preventDefault();
       const { items } = getSummary();
       if (!items.length) return alert("पहले Basket में कम से कम एक जार जोड़ें।");
+      const addrData = getAddressData();
       const btn = document.getElementById("payPhonePeBtn");
       btn.disabled = true;
       btn.textContent = "PhonePe पर भेज रहे हैं...";
@@ -414,7 +438,11 @@
             items: items.map(({ id, qty }) => ({ id, qty })),
             customerName: document.getElementById("custName").value.trim(),
             customerPhone: document.getElementById("custPhone").value.trim(),
-            customerAddress: document.getElementById("custAddress").value.trim()
+            customerAddress: addrData.fullAddress,
+            addressLine1: addrData.addressLine1,
+            addressLine2: addrData.addressLine2,
+            pincode: addrData.pincode,
+            landmark: addrData.landmark
           })
         });
         const data = await res.json();
@@ -432,10 +460,10 @@
       if (!items.length) return alert("पहले Basket में आइटम जोड़ें।");
       const name = document.getElementById("custName").value.trim() || "-";
       const phone = document.getElementById("custPhone").value.trim() || "-";
-      const addr = document.getElementById("custAddress").value.trim() || "-";
+      const addrData = getAddressData();
       const lines = items.map((i) => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`).join("\n");
       const msg = encodeURIComponent(
-        `नमस्ते हमारा अचार,\nऑर्डर:\n${lines}\nसबटोटल: ₹${subtotal}\nशिपिंग: ₹${shipping}\nकुल: ₹${total}\nनाम: ${name}\nफ़ोन: ${phone}\nपता: ${addr}`
+        `नमस्ते हमारा अचार,\nऑर्डर:\n${lines}\nसबटोटल: ₹${subtotal}\nशिपिंग: ₹${shipping}\nकुल: ₹${total}\nनाम: ${name}\nफ़ोन: ${phone}\nपता लाइन 1: ${addrData.addressLine1 || "-"}\nपता लाइन 2: ${addrData.addressLine2 || "-"}\nपिनकोड: ${addrData.pincode || "-"}\nलैंडमार्क: ${addrData.landmark || "-"}`
       );
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
