@@ -15,11 +15,22 @@ export async function handler(event) {
       kair: 299,
     };
 
+    const NAME_MAP = {
+      mango: "Aam ka achaar",
+      green_chili: "Hari mirch pani ka achaar",
+      red_chili: "Lal mirch ka achaar",
+      lemon: "Nimboo ka khata mitha achaar",
+      garlic: "Lahsun ka achaar",
+      kair: "Kair ka achaar",
+    };
+
     let subtotal = 0;
+    const itemLines = [];
     for (const item of items || []) {
       const unitPrice = PRICE_MAP[item.id] || 0;
       const qty = Math.max(0, Number(item.qty) || 0);
       subtotal += unitPrice * qty;
+      if (unitPrice > 0 && qty > 0) itemLines.push(`${NAME_MAP[item.id]} x ${qty}`);
     }
 
     if (subtotal <= 0) {
@@ -63,6 +74,8 @@ export async function handler(event) {
           udf1: customerName || "",
           udf2: customerPhone || "",
           udf3: customerAddress || "",
+          // Read back by check-status for the order sheet. PhonePe allows 256 characters.
+          udf4: itemLines.join(", ").slice(0, 256),
         },
         paymentFlow: {
           type: "PG_CHECKOUT",
