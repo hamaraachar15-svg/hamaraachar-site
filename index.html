@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamara Achar | Asli Shekhawati Swad — Handcrafted Luxury Pickles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sand: #FBF7F0;
+      --bg-linen: #F3EAD8;
+      --bg-card: #FFFDF9;
+      --terracotta: #8C3B2B;
+      --terracotta-dark: #6B2A1D;
+      --royal-gold: #C5933E;
+      --charcoal: #2B2118;
+      --muted-brown: #6E5D4F;
+      --border-warm: #E2D4BC;
+      --shadow-luxury: 0 14px 36px rgba(43, 33, 24, 0.08);
+      --ok: #1f6f43;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-sand);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(197, 147, 62, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 35%, rgba(140, 59, 43, 0.06) 0%, transparent 50%);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .top-announcement {
+      background: linear-gradient(90deg, #3A2316, var(--terracotta-dark), #3A2316);
+      color: #FBF7F0; text-align: center; padding: 9px 16px;
+      font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(197, 147, 62, 0.45);
+    }
+    .top-announcement span { color: #F4C976; font-weight: 700; }
+    header {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(251, 247, 240, 0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-warm); padding: 10px 5%;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--charcoal); }
+    .brand-logo { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--royal-gold); background: #FFFDF9; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--terracotta-dark); line-height: 1.05; }
+    .brand-sub { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--royal-gold); font-weight: 700; }
+    nav.desktop-nav { display: flex; gap: 24px; }
+    nav.desktop-nav a { text-decoration: none; color: var(--charcoal); font-size: 0.92rem; font-weight: 600; }
+    .cart-trigger {
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
+      color: #FFFDF9; border: 1px solid var(--royal-gold); padding: 10px 18px;
+      border-radius: 999px; font-weight: 600; cursor: pointer;
+    }
+    .cart-badge { background: #F4C976; color: #2B2118; font-weight: 800; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; }
+    .status-banner { max-width: 1200px; margin: 16px auto 0; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border-warm); background: #fff; display: none; }
+    .status-banner.ok { border-color: #9ad1b0; background: #eefaf2; color: var(--ok); display: block; }
+    .status-banner.warn { border-color: #f0c28b; background: #fff7eb; color: #7a4500; display: block; }
+    .hero {
+      padding: 56px 5% 68px;
+      background: radial-gradient(circle at 80% 25%, rgba(197, 147, 62, 0.18), transparent 48%), linear-gradient(135deg, #F7EFE1 0%, #EFE1C8 100%);
+      border-bottom: 1px solid var(--border-warm);
+    }
+    .hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 40px; }
+    .heritage-pill { display: inline-flex; background: rgba(255, 253, 249, 0.9); border: 1px solid var(--royal-gold); color: var(--terracotta-dark); padding: 6px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.4rem, 4.5vw, 3.7rem); line-height: 1.08; margin-bottom: 16px; }
+    .hero h1 span { color: var(--terracotta); font-style: italic; }
+    .hero p.lead { color: var(--muted-brown); max-width: 560px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn-primary { background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark)); color: #FFFDF9; text-decoration: none; padding: 13px 26px; border-radius: 12px; font-weight: 600; border: 1px solid var(--royal-gold); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .btn-outline { background: rgba(255, 253, 249, 0.85); color: var(--charcoal); text-decoration: none; padding: 13px 22px; border-radius: 12px; font-weight: 600; border: 1px solid var(--border-warm); }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 16px; border-top: 1px dashed rgba(197, 147, 62, 0.55); font-size: 0.86rem; font-weight: 600; }
+    .hero-emblem-card { background: radial-gradient(circle at center, #FFFDF9 45%, #F3E5CC 100%); border: 2px solid var(--royal-gold); border-radius: 28px; padding: 32px 24px; text-align: center; box-shadow: 0 24px 54px rgba(43, 33, 24, 0.14); }
+    .hero-emblem-card img { width: 210px; height: 210px; object-fit: contain; margin: 0 auto 12px; display: block; }
+    .section { padding: 64px 5%; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .section-kicker { color: var(--royal-gold); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .section-header h2 { font-size: clamp(2rem, 3.4vw, 2.7rem); }
+    .section-header p { color: var(--muted-brown); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .pillar-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-luxury); }
+    .pillar-card h3 { font-size: 1.3rem; color: var(--terracotta-dark); margin-bottom: 6px; }
+    .pillar-card p { font-size: 0.9rem; color: var(--muted-brown); }
+    .media-showcase-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; }
+    .showcase-card { background: var(--bg-card); border: 1.5px solid var(--royal-gold); border-radius: 24px; padding: 18px; box-shadow: var(--shadow-luxury); }
+    .showcase-card img, .showcase-card video { width: 100%; height: 340px; object-fit: cover; border-radius: 16px; display: block; background: #241710; }
+    .showcase-caption { margin-top: 12px; text-align: center; }
+    .showcase-caption h3 { font-size: 1.4rem; color: var(--terracotta-dark); }
+    .showcase-caption p { font-size: 0.86rem; color: var(--muted-brown); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+    .product-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-luxury); display: flex; flex-direction: column; }
+    .jar-stage { height: 240px; background: radial-gradient(circle at 50% 60%, #FFF9EE 0%, #EFE0C4 100%); border-bottom: 1px solid var(--border-warm); position: relative; }
+    .jar-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .jar-tag { position: absolute; top: 12px; left: 12px; background: rgba(43, 33, 24, 0.88); color: #F4C976; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .veg-mark { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border: 2px solid #2E7D32; background: #FFF; border-radius: 4px; display: grid; place-items: center; }
+    .veg-mark::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2E7D32; }
+    .product-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .product-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted-brown); margin-bottom: 6px; }
+    .weight-pill { background: var(--bg-linen); border: 1px solid var(--border-warm); color: var(--terracotta-dark); font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+    .product-body h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .product-desc { font-size: 0.9rem; color: var(--muted-brown); margin-bottom: 16px; flex: 1; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border-warm); }
+    .price-main { font-size: 1.4rem; font-weight: 800; color: var(--terracotta-dark); }
+    .price-note { font-size: 0.74rem; color: var(--muted-brown); }
+    .add-btn { background: var(--charcoal); color: #FFFDF9; border: 1px solid var(--royal-gold); padding: 10px 18px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+    .qty-stepper { display: inline-flex; align-items: center; background: var(--bg-linen); border: 1px solid var(--royal-gold); border-radius: 12px; overflow: hidden; }
+    .qty-stepper button { background: transparent; border: none; width: 32px; height: 36px; font-size: 1.1rem; font-weight: 700; color: var(--terracotta-dark); cursor: pointer; }
+    .qty-stepper span { padding: 0 10px; font-weight: 700; }
+    .heritage-banner { max-width: 1200px; margin: 0 auto 72px; background: linear-gradient(135deg, #362014 0%, #58281A 100%); color: #FBF7F0; border-radius: 26px; padding: 44px 36px; border: 2px solid var(--royal-gold); text-align: center; }
+    .heritage-banner h2 { font-size: 2.4rem; color: #F4C976; margin-bottom: 10px; }
+    .heritage-banner p { color: #EFE4D2; max-width: 780px; margin: 0 auto 18px; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .badges span { background: rgba(255, 253, 249, 0.1); border: 1px solid rgba(244, 201, 118, 0.45); padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; color: #F4C976; font-weight: 600; }
+    footer { background: #241710; color: #E6D8C3; padding: 48px 5% 24px; border-top: 2px solid var(--royal-gold); }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(230, 216, 195, 0.16); }
+    footer h4 { color: #F4C976; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin-bottom: 10px; }
+    footer p, footer a { font-size: 0.9rem; color: #D2C2AA; text-decoration: none; }
+    footer a { color: #F4C976; }
+    .footer-bottom { max-width: 1200px; margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.82rem; color: #A8967E; }
+    .cart-overlay { position: fixed; inset: 0; background: rgba(24, 16, 10, 0.62); z-index: 1000; display: none; justify-content: flex-end; }
+    .cart-overlay.open { display: flex; }
+    .cart-drawer { width: 100%; max-width: 450px; background: var(--bg-sand); height: 100%; display: flex; flex-direction: column; border-left: 2px solid var(--royal-gold); }
+    .cart-header { padding: 18px 22px; background: var(--bg-linen); border-bottom: 1px solid var(--border-warm); display: flex; justify-content: space-between; align-items: center; }
+    .cart-body { flex: 1; overflow-y: auto; padding: 18px 22px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+    .checkout-form { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-warm); display: flex; flex-direction: column; gap: 10px; }
+    .checkout-form input, .checkout-form textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-warm); background: #FFFDF9; font: inherit; }
+    .cart-footer { padding: 16px 22px 20px; background: var(--bg-linen); border-top: 1px solid var(--border-warm); }
+    .summary-row, .summary-total { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .summary-total { font-size: 1.2rem; font-weight: 800; color: var(--terracotta-dark); padding-top: 8px; border-top: 1px solid var(--border-warm); }
+    .pay-actions { display: grid; gap: 10px; margin-top: 10px; }
+    .btn-whatsapp { background: #236B3B; color: #FFF; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+    @media (max-width: 860px) { .hero-grid, .media-showcase-grid { grid-template-columns: 1fr; } nav.desktop-nav { display: none; } }
+    .jar-stage {
+      height: 260px !important;
+      padding: 10px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      position: relative !important;
+    }
+
+    .jar-stage img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      border-radius: 12px !important;
+    }
+
+    .showcase-card img,
+    .showcase-card video {
+      object-fit: contain !important;
+      background: #241710 !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-announcement">
+    <span>Asli Shekhawati Swad</span> • Sun-Cured in Pure Mustard Oil • Free Shipping Above ₹499
+  </div>
+
+  <header>
+    <a href="#" class="brand-wrap">
+      <img src="logo.jpg" alt="Hamara Achar Official Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">Hamara Achar</div>
+        <div class="brand-sub">Asli Shekhawati Swad</div>
+      </div>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#collection">Our Pickles</a>
+      <a href="#shekhawati-craft">Village Craft</a>
+      <a href="#heritage-story">Our Heritage</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-trigger" onclick="toggleCart(true)">
+      <span>Your Basket</span>
+      <span class="cart-badge" id="headerCartCount">0</span>
+    </button>
+  </header>
+
+  <div id="paymentStatus" class="status-banner" role="status"></div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="heritage-pill">✦ Handcrafted in Rajasthan • Est. 2026</div>
+        <h1>Royal Village Heritage, <span>Asli Shekhawati Swad</span></h1>
+        <p class="lead">
+          Slow-matured under the warm Shekhawati sun using hand-pounded whole spices, cold-pressed Kachi Ghani mustard oil, and farm-fresh produce — crafted with timeless village mastery for discerning kitchens.
+        </p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn-primary">Explore Signature Collection →</a>
+          <a href="#heritage-story" class="btn-outline">Discover Our Craft</a>
+        </div>
+        <div class="trust-strip">
+          <span>☀ 100% Sun-Cured</span>
+          <span>🌿 Zero Artificial Preservatives</span>
+          <span>✓ FSSAI Certified</span>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img src="logo.jpg" alt="Hamara Achar Emblem" onerror="this.style.display='none'" />
+        <div class="serif" style="font-size:1.55rem;font-weight:700;">Asli Shekhawati Swad</div>
+        <p style="font-size:0.86rem;color:var(--muted-brown);">Authentic Village Recipes • Pure Mustard Oil • Royal Spice Blends</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shekhawati-craft">
+    <div class="section-header">
+      <span class="section-kicker">The Art of Village Preservation</span>
+      <h2>Where Rural Purity Meets Royal Craft</h2>
+      <p>Every jar of Hamara Achar is prepared in small batches following time-honoured Shekhawati culinary traditions.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card"><h3>Natural Sun Maturation</h3><p>Cured patiently under golden Rajasthan sunlight so spices infuse deeply without synthetic vinegar or chemicals.</p></div>
+      <div class="pillar-card"><h3>Kachi Ghani Mustard Oil</h3><p>Cold-pressed pure mustard oil locks in rich aroma, vibrant colour, and authentic village character.</p></div>
+      <div class="pillar-card"><h3>Hand-Roasted Whole Spices</h3><p>Saunf, kalonji, methi dana, and Mathania-style chillies roasted and coarsely ground fresh for every batch.</p></div>
+      <div class="pillar-card"><h3>Asli Shekhawati Swad</h3><p>Uncompromising heirloom taste passed down through generations of Shekhawati households.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="royal-showcase">
+    <div class="section-header">
+      <span class="section-kicker">A Feast for the Senses</span>
+      <h2>The Complete Shekhawati Collection</h2>
+      <p>Six heirloom recipes crafted in small batches — experience the rich colours, textures, and aroma of Hamara Achar.</p>
+    </div>
+    <div class="media-showcase-grid">
+      <div class="showcase-card">
+        <img src="group.jpg" alt="Hamara Achar Complete Range — All 6 Pickles Together" onerror="this.style.display='none'" />
+        <div class="showcase-caption">
+          <h3>All 6 Signature Varieties</h3>
+          <p>Aam, Hari Mirch Pani, Lal Mirch, Lahsun, Nimboo Khatta Meetha &amp; Kair ka Achaar</p>
+        </div>
+      </div>
+      <div class="showcase-card">
+        <video src="video_1.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="showcase-caption">
+          <h3>Crafted with Royal Tradition</h3>
+          <p>Watch how authentic Shekhawati spices &amp; cold-pressed mustard oil bring every jar to life</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="collection">
+    <div class="section-header">
+      <span class="section-kicker">Signature Collection • 350g Jars</span>
+      <h2>Handcrafted Shekhawati Pickles</h2>
+      <p>Select your favourite traditional flavours below. Freshly packed in hygienic, leak-proof 350g jars. Free shipping above ₹499 (otherwise ₹50).</p>
+    </div>
+    <div class="products-grid" id="catalog"></div>
+  </section>
+
+  <section class="heritage-banner" id="heritage-story">
+    <span class="section-kicker">From the Heart of Rajasthan</span>
+    <h2>Asli Shekhawati Swad in Every Spoonful</h2>
+    <p>
+      In the rustic courtyards of Shekhawati, pickle-making is a celebrated seasonal ritual — selecting the firmest raw mangoes, plumpest garlic cloves, and sun-ripened chillies, then blending them with aromatic spices that mature gracefully over weeks.
+    </p>
+    <div class="badges">
+      <span>100% Pure Vegetarian</span>
+      <span>Small-Batch Artisanal</span>
+      <span>FSSAI: 22226067010656</span>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h4>Hamara Achar</h4>
+        <p>Handcrafted luxury Indian pickles inspired by authentic Shekhawati village traditions.</p>
+        <p>FSSAI License No: 22226067010656</p>
+      </div>
+      <div>
+        <h4>Kitchen &amp; Registered Address</h4>
+        <p>Plot 70, Shree Ganesh Apartment F-2, Shyam Marg, ISKCON Temple Road, Krishna Sarovar Dholai, Mansarovar, Jaipur, Rajasthan — 302020</p>
+      </div>
+      <div>
+        <h4>Direct Orders &amp; Support</h4>
+        <p>Phone / WhatsApp: <a href="https://wa.me/919929929209" target="_blank">+91 99299 29209</a></p>
+        <p>Email: <a href="mailto:hamaraachar15@gmail.com">hamaraachar15@gmail.com</a></p>
+        <p>Pan-India Courier Delivery Available</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hamara Achar • Asli Shekhawati Swad. All Rights Reserved.</span>
+      <span>PhonePe Payment Gateway</span>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Your Order Basket</h3>
+        <button onclick="toggleCart(false)" style="background:none;border:none;font-size:1.5rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="cart-body">
+        <div id="cartItems"></div>
+        <form class="checkout-form" id="checkoutForm">
+          <input type="text" id="custName" required placeholder="पूरा नाम" />
+          <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10 अंकों का फ़ोन नंबर" />
+          <textarea id="custAddress" rows="2" required placeholder="पूरा डिलीवरी पता व पिनकोड"></textarea>
+          <div class="pay-actions">
+            <button type="submit" class="btn-primary" id="payPhonePeBtn" style="justify-content:center;">PhonePe से पेमेंट करें</button>
+            <button type="button" class="btn-whatsapp" id="whatsappOrderBtn">Order on WhatsApp (COD / Direct)</button>
+          </div>
+        </form>
+      </div>
+      <div class="cart-footer">
+        <div class="summary-row"><span>Subtotal</span><span>₹<span id="subtotalText">0</span></span></div>
+        <div class="summary-row"><span>Shipping</span><span id="shippingText">₹50</span></div>
+        <div class="summary-total"><span>Total Payable</span><span>₹<span id="totalText">0</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: "mango", name: "Aam ka achaar", kicker: "Shekhawati Classic", tag: "Shekhawati Classic", weight: "350g", price: 199, img: "aam.jpg", desc: "Sun-cured raw Rajasthani mangoes steeped in Kachi Ghani mustard oil with coarse saunf, kalonji, and methi." },
+      { id: "green_chili", name: "Hari mirch pani ka achaar", kicker: "Zero-Oil Fermented", tag: "Zero-Oil Fermented", weight: "350g", price: 199, img: "hari-mirch.jpg", desc: "Crisp green chillies naturally fermented in spiced rai-turmeric brine — light, tangy, and digestive." },
+      { id: "red_chili", name: "Lal mirch ka achaar", kicker: "Royal Bharwa", tag: "Royal Bharwa", weight: "350g", price: 199, img: "lal-mirch.jpg", desc: "Plump red chillies stuffed with roasted Shekhawati spice masala and matured in pure mustard oil." },
+      { id: "garlic", name: "Lahsun ka achaar", kicker: "Chef's Reserve", tag: "Chef's Reserve", weight: "350g", price: 299, img: "lahsun.jpg", desc: "Whole peeled garlic cloves slow-cured in bold chilli-mustard marinade for a rich, velvety punch." },
+      { id: "lemon", name: "Nimboo ka khata mitha achaar", kicker: "Sweet & Tangy", tag: "Sweet & Tangy", weight: "350g", price: 199, img: "nimboo.jpg", desc: "Juicy sun-softened lemons blended with jaggery, roasted cumin, and black salt — zero oil, pure nostalgia." },
+      { id: "kair", name: "Kair ka achaar", kicker: "Rajasthani Heirloom", tag: "Rajasthani Heirloom", weight: "350g", price: 299, img: "kair.jpg", desc: "Authentic desert kair berries cured with roasted Rajasthani spices and cold-pressed mustard oil." }
+    ];
+    const WHATSAPP_NUMBER = "919929929209";
+    const cart = {};
+
+    function toggleCart(open) { document.getElementById("cartOverlay").classList.toggle("open", open); }
+    function addToCart(id) { cart[id] = (cart[id] || 0) + 1; renderAll(); }
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderAll();
+    }
+    function getSummary() {
+      const items = Object.entries(cart).map(([id, qty]) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        return { id, name: p.name, price: p.price, qty };
+      });
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= 499 ? 0 : 50);
+      return { items, subtotal, shipping, total: subtotal + shipping };
+    }
+    function renderAll() {
+      document.getElementById("catalog").innerHTML = PRODUCTS.map((p) => {
+        const qty = cart[p.id] || 0;
+        const actionHtml = qty > 0
+          ? `<div class="qty-stepper"><button type="button" onclick="changeQty('${p.id}',-1)">−</button><span>${qty}</span><button type="button" onclick="changeQty('${p.id}',1)">+</button></div>`
+          : `<button type="button" class="add-btn" onclick="addToCart('${p.id}')">+ Add to Basket</button>`;
+        return `
+          <article class="product-card">
+            <div class="jar-stage">
+              <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'" />
+              <span class="jar-tag">${p.tag}</span>
+              <span class="veg-mark" aria-label="Pure Veg"></span>
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>${p.kicker}</span><span class="weight-pill">Net Wt: ${p.weight}</span></div>
+              <h3>${p.name}</h3>
+              <p class="product-desc">${p.desc}</p>
+              <div class="product-footer">
+                <div><div class="price-main">₹${p.price}</div><div class="price-note">Inclusive of taxes</div></div>
+                ${actionHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      const { items, subtotal, shipping, total } = getSummary();
+      document.getElementById("headerCartCount").textContent = items.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("subtotalText").textContent = subtotal;
+      document.getElementById("shippingText").textContent = shipping === 0 && subtotal > 0 ? "Free" : `₹${shipping}`;
+      document.getElementById("totalText").textContent = total;
+      const cartEl = document.getElementById("cartItems");
+      if (!items.length) {
+        cartEl.innerHTML = `<p style="color:var(--muted-brown);">Your basket is empty. Add authentic Shekhawati pickles to begin your order.</p>`;
+      } else {
+        cartEl.innerHTML = items.map((i) => `
+          <div class="cart-item">
+            <div><strong>${i.name}</strong><br /><small style="color:var(--muted-brown);">₹${i.price} × ${i.qty}</small></div>
+            <div class="qty-stepper">
+              <button type="button" onclick="changeQty('${i.id}',-1)">−</button>
+              <span>${i.qty}</span>
+              <button type="button" onclick="changeQty('${i.id}',1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+    async function startPhonePePayment(e) {
+      e.preventDefault();
+      const { items } = getSummary();
+      if (!items.length) return alert("पहले Basket में कम से कम एक जार जोड़ें।");
+      const btn = document.getElementById("payPhonePeBtn");
+      btn.disabled = true;
+      btn.textContent = "PhonePe पर भेज रहे हैं...";
+      try {
+        const res = await fetch("/.netlify/functions/create-payment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: items.map(({ id, qty }) => ({ id, qty })),
+            customerName: document.getElementById("custName").value.trim(),
+            customerPhone: document.getElementById("custPhone").value.trim(),
+            customerAddress: document.getElementById("custAddress").value.trim()
+          })
+        });
+        const data = await res.json();
+        if (data.redirectUrl) window.location.href = data.redirectUrl;
+        else alert("PhonePe पेमेंट शुरू नहीं हो पाया। आप WhatsApp से ऑर्डर भेज सकते हैं।");
+      } catch {
+        alert("नेटवर्क में दिक्कत आई। कृपया WhatsApp से ऑर्डर करें।");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "PhonePe से पेमेंट करें";
+      }
+    }
+    function sendWhatsAppOrder() {
+      const { items, subtotal, shipping, total } = getSummary();
+      if (!items.length) return alert("पहले Basket में आइटम जोड़ें।");
+      const name = document.getElementById("custName").value.trim() || "-";
+      const phone = document.getElementById("custPhone").value.trim() || "-";
+      const addr = document.getElementById("custAddress").value.trim() || "-";
+      const lines = items.map((i) => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`).join("\n");
+      const msg = encodeURIComponent(
+        `नमस्ते हमारा अचार,\nऑर्डर:\n${lines}\nसबटोटल: ₹${subtotal}\nशिपिंग: ₹${shipping}\nकुल: ₹${total}\nनाम: ${name}\nफ़ोन: ${phone}\nपता: ${addr}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+    async function checkReturnPaymentStatus() {
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get("orderId");
+      if (params.get("payment") !== "done" || !orderId) return;
+      const banner = document.getElementById("paymentStatus");
+      banner.className = "status-banner warn";
+      banner.textContent = `ऑर्डर ${orderId} का पेमेंट स्टेटस चेक हो रहा है...`;
+      try {
+        const res = await fetch(`/.netlify/functions/check-status?orderId=${encodeURIComponent(orderId)}`);
+        const data = await res.json();
+        const state = data.state || data.orderState || data.data?.state || "PENDING";
+        if (String(state).toUpperCase().includes("COMPLETED") || String(state).toUpperCase().includes("SUCCESS")) {
+          banner.className = "status-banner ok";
+          banner.textContent = `पेमेंट सफल! ऑर्डर ID: ${orderId} कन्फ़र्म हो गया है।`;
+        } else {
+          banner.className = "status-banner warn";
+          banner.textContent = `ऑर्डर ID: ${orderId} का स्टेटस: ${state}।`;
+        }
+      } catch {
+        banner.className = "status-banner warn";
+        banner.textContent = `ऑर्डर ID: ${orderId} का स्टेटस तुरंत चेक नहीं हो पाया।`;
+      }
+    }
+    document.getElementById("checkoutForm").onsubmit = startPhonePePayment;
+    document.getElementById("whatsappOrderBtn").onclick = sendWhatsAppOrder;
+    renderAll();
+    checkReturnPaymentStatus();
+  </script>
+</body>
+</html>
