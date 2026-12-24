@@ -266,7 +266,7 @@
     <div class="section-header">
       <span class="section-kicker">Signature Collection • 350g Jars</span>
       <h2>Handcrafted Shekhawati Pickles</h2>
-      <p>Select your favourite traditional flavours below. Freshly packed in hygienic, leak-proof 350g jars. Free shipping above ₹499 (otherwise ₹50) • Estimated delivery 3–5 business days.</p>
+      <p>Select your favourite traditional flavours below. Freshly packed in hygienic, leak-proof 350g jars. Free shipping above ₹499 (otherwise ₹50) • Estimated delivery 3–7 business days.</p>
     </div>
     <div class="products-grid" id="catalog"></div>
   </section>
@@ -299,7 +299,7 @@
         <h4>Direct Orders &amp; Support</h4>
         <p>Phone / WhatsApp: <a href="https://wa.me/919929929209" target="_blank">+91 99299 29209</a></p>
         <p>Email: <a href="mailto:hamaraachar15@gmail.com">hamaraachar15@gmail.com</a></p>
-        <p>Pan-India Courier Delivery (3–5 Business Days)</p>
+        <p>Pan-India Courier Delivery (3–7 Business Days)</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -322,21 +322,21 @@
       </div>
       <div class="cart-body">
         <div class="shipping-note">
-          <strong>Shipping Terms:</strong> ₹499 या उससे अधिक के ऑर्डर पर <strong>Free Shipping</strong> (वरना ₹50)। डिलीवरी आमतौर पर <strong>3–5 कार्यदिवसों</strong> में होती है।
+          <strong>Shipping Terms:</strong> Free shipping on orders of ₹499 or above (otherwise ₹50). Estimated delivery is <strong>3–7 business days</strong>.
         </div>
         <div id="cartItems"></div>
         <form class="checkout-form" id="checkoutForm">
-          <input type="text" id="custName" required placeholder="पूरा नाम" />
-          <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10 अंकों का फ़ोन नंबर" />
-          <input type="email" id="custEmail" placeholder="ईमेल (वैकल्पिक — ऑर्डर कन्फ़र्मेशन के लिए)" />
-          <input type="text" id="custAddress1" required placeholder="एड्रेस लाइन 1 (मकान/फ्लैट नं., गली/मोहल्ला)" />
-          <input type="text" id="custAddress2" placeholder="एड्रेस लाइन 2 (कॉलोनी/सेक्टर/शहर)" />
+          <input type="text" id="custName" required placeholder="Full Name" />
+          <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-Digit Phone Number" />
+          <input type="email" id="custEmail" required placeholder="Email Address (Required for Order Confirmation)" />
+          <input type="text" id="custAddress1" required placeholder="Address Line 1 (House/Flat No., Street/Locality)" />
+          <input type="text" id="custAddress2" placeholder="Address Line 2 (Colony/Sector/City)" />
           <div class="address-row-2">
-            <input type="text" id="custPincode" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" placeholder="पिनकोड (6 अंक)" />
-            <input type="text" id="custLandmark" placeholder="लैंडमार्क (वैकल्पिक)" />
+            <input type="text" id="custPincode" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" placeholder="Pincode (6 Digits)" />
+            <input type="text" id="custLandmark" placeholder="Landmark (Optional)" />
           </div>
           <div class="pay-actions">
-            <button type="submit" class="btn-primary" id="payPhonePeBtn" style="justify-content:center;">PhonePe से पेमेंट करें</button>
+            <button type="submit" class="btn-primary" id="payPhonePeBtn" style="justify-content:center;">Pay with PhonePe</button>
             <button type="button" class="btn-whatsapp" id="whatsappOrderBtn">Order on WhatsApp (COD / Direct)</button>
           </div>
         </form>
@@ -372,19 +372,19 @@
     const POLICIES = {
       shipping: {
         title: "Shipping Policy",
-        html: "<p>₹499 या उससे अधिक के ऑर्डर पर Free Shipping उपलब्ध है; कम राशि के ऑर्डर पर ₹50 शिपिंग शुल्क लगता है।</p><p>डिस्पैच के बाद आमतौर पर 3–5 कार्यदिवसों में डिलीवरी होती है। दूरदराज़ के पिनकोड या मौसम/कूरियर देरी पर थोड़ा अधिक समय लग सकता है।</p>"
+        html: "<p>Free shipping is available on orders of ₹499 or above; orders below ₹499 carry a ₹50 shipping fee.</p><p>Orders are typically delivered within 3–7 business days after dispatch, depending on pincode and courier transit.</p>"
       },
       refund: {
         title: "Refund & Replacement Policy",
-        html: "<p>खाद्य सुरक्षा कारणों से खुले हुए या इस्तेमाल किए गए जार वापस नहीं लिए जाते।</p><p>यदि पार्सल लीक, डैमेज या गलत आइटम के साथ मिले, तो डिलीवरी के 24 घंटे के भीतर अनबॉक्सिंग फोटो/वीडियो के साथ hamaraachar15@gmail.com या WhatsApp पर संपर्क करें — हम रिप्लेसमेंट या रिफ़ंड का समाधान करेंगे।</p>"
+        html: "<p>For food safety reasons, opened or used jars cannot be returned.</p><p>If a parcel arrives leaked, damaged, or incorrect, contact hamaraachar15@gmail.com or WhatsApp within 24 hours of delivery with unboxing photos/video for a replacement or refund.</p>"
       },
       privacy: {
         title: "Privacy Policy",
-        html: "<p>आपका नाम, फ़ोन नंबर, वैकल्पिक ईमेल और डिलीवरी पता केवल ऑर्डर प्रोसेसिंग, शिपिंग और सपोर्ट के लिए उपयोग किया जाता है।</p><p>हम आपका डेटा तीसरे पक्ष को बेचते नहीं हैं।</p>"
+        html: "<p>Your name, phone number, email address, and delivery address are used only for order processing, shipping, and support.</p><p>We do not sell your personal data to third parties.</p>"
       },
       terms: {
         title: "Terms & Conditions",
-        html: "<p>सभी कीमतें INR में हैं और इनमें लागू कर शामिल हैं।</p><p>ऑनलाइन पेमेंट PhonePe के माध्यम से होता है; डिस्पैच से पहले का कैंसिलेशन सपोर्ट के ज़रिए अनुरोध करने पर देखा जाएगा।</p>"
+        html: "<p>All prices are in INR and inclusive of applicable taxes.</p><p>Online payments are processed via PhonePe; pre-dispatch cancellation requests are reviewed through support.</p>"
       }
     };
     const cart = {};
@@ -479,12 +479,12 @@
     async function startPhonePePayment(e) {
       e.preventDefault();
       const { items } = getSummary();
-      if (!items.length) return alert("पहले Basket में कम से कम एक जार जोड़ें।");
+      if (!items.length) return alert("Please add at least one jar to your basket first.");
       const addrData = getAddressData();
       const customerEmail = document.getElementById("custEmail").value.trim();
       const btn = document.getElementById("payPhonePeBtn");
       btn.disabled = true;
-      btn.textContent = "PhonePe पर भेज रहे हैं...";
+      btn.textContent = "Redirecting to PhonePe...";
       try {
         const res = await fetch("/.netlify/functions/create-payment", {
           method: "POST",
@@ -504,24 +504,24 @@
         });
         const data = await res.json();
         if (data.redirectUrl) window.location.href = data.redirectUrl;
-        else alert("PhonePe पेमेंट शुरू नहीं हो पाया। आप WhatsApp से ऑर्डर भेज सकते हैं।");
+        else alert("Could not start PhonePe payment. You can order via WhatsApp.");
       } catch {
-        alert("नेटवर्क में दिक्कत आई। कृपया WhatsApp से ऑर्डर करें।");
+        alert("Network error occurred. Please order via WhatsApp.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "PhonePe से पेमेंट करें";
+        btn.textContent = "Pay with PhonePe";
       }
     }
     function sendWhatsAppOrder() {
       const { items, subtotal, shipping, total } = getSummary();
-      if (!items.length) return alert("पहले Basket में आइटम जोड़ें।");
+      if (!items.length) return alert("Please add items to your basket first.");
       const name = document.getElementById("custName").value.trim() || "-";
       const phone = document.getElementById("custPhone").value.trim() || "-";
       const email = document.getElementById("custEmail").value.trim() || "-";
       const addrData = getAddressData();
       const lines = items.map((i) => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`).join("\n");
       const msg = encodeURIComponent(
-        `नमस्ते हमारा अचार,\nऑर्डर:\n${lines}\nसबटोटल: ₹${subtotal}\nशिपिंग: ₹${shipping}\nकुल: ₹${total}\nनाम: ${name}\nफ़ोन: ${phone}\nईमेल: ${email}\nपता लाइन 1: ${addrData.addressLine1 || "-"}\nपता लाइन 2: ${addrData.addressLine2 || "-"}\nपिनकोड: ${addrData.pincode || "-"}\nलैंडमार्क: ${addrData.landmark || "-"}`
+        `Hello Hamara Achar,\nOrder:\n${lines}\nSubtotal: ₹${subtotal}\nShipping: ₹${shipping}\nTotal: ₹${total}\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nAddress Line 1: ${addrData.addressLine1 || "-"}\nAddress Line 2: ${addrData.addressLine2 || "-"}\nPincode: ${addrData.pincode || "-"}\nLandmark: ${addrData.landmark || "-"}`
       );
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
@@ -531,21 +531,21 @@
       if (params.get("payment") !== "done" || !orderId) return;
       const banner = document.getElementById("paymentStatus");
       banner.className = "status-banner warn";
-      banner.textContent = `ऑर्डर ${orderId} का पेमेंट स्टेटस चेक हो रहा है...`;
+      banner.textContent = `Checking payment status for order ${orderId}...`;
       try {
         const res = await fetch(`/.netlify/functions/check-status?orderId=${encodeURIComponent(orderId)}`);
         const data = await res.json();
         const state = data.state || data.orderState || data.data?.state || "PENDING";
         if (String(state).toUpperCase().includes("COMPLETED") || String(state).toUpperCase().includes("SUCCESS")) {
           banner.className = "status-banner ok";
-          banner.textContent = `पेमेंट सफल! ऑर्डर ID: ${orderId} कन्फ़र्म हो गया है।`;
+          banner.textContent = `Payment successful! Order ID: ${orderId} is confirmed.`;
         } else {
           banner.className = "status-banner warn";
-          banner.textContent = `ऑर्डर ID: ${orderId} का स्टेटस: ${state}।`;
+          banner.textContent = `Order ID: ${orderId} status: ${state}.`;
         }
       } catch {
         banner.className = "status-banner warn";
-        banner.textContent = `ऑर्डर ID: ${orderId} का स्टेटस तुरंत चेक नहीं हो पाया।`;
+        banner.textContent = `Could not check status for Order ID: ${orderId} right now.`;
       }
     }
     document.getElementById("checkoutForm").onsubmit = startPhonePePayment;
