@@ -2,8 +2,18 @@ import { getStore } from "@netlify/blobs";
 
 const STORE_NAME = "hamaraachar-orders";
 
+function getOrdersStore() {
+  const siteID = process.env.NETLIFY_SITE_ID;
+  const token = process.env.NETLIFY_BLOBS_TOKEN;
+
+  if (siteID && token) {
+    return getStore({ name: STORE_NAME, siteID, token });
+  }
+  return getStore(STORE_NAME);
+}
+
 export async function savePendingOrder(orderId, payload) {
-  const store = getStore(STORE_NAME);
+  const store = getOrdersStore();
   await store.setJSON(orderId, {
     ...payload,
     orderId,
@@ -12,12 +22,12 @@ export async function savePendingOrder(orderId, payload) {
 }
 
 export async function getPendingOrder(orderId) {
-  const store = getStore(STORE_NAME);
+  const store = getOrdersStore();
   return await store.get(orderId, { type: "json" });
 }
 
 export async function markOrderFulfilled(orderId) {
-  const store = getStore(STORE_NAME);
+  const store = getOrdersStore();
   const existing = (await store.get(orderId, { type: "json" })) || { orderId };
   if (existing.fulfilledAt) return false;
   await store.setJSON(orderId, { ...existing, fulfilledAt: new Date().toISOString() });
