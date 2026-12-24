@@ -103,6 +103,7 @@ export async function handler(event) {
       }),
     };
   } catch (err) {
+    console.error("CREATE_PAYMENT_ERR:", err);
     return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
   }
 }
