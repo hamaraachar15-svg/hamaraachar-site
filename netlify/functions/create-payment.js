@@ -1,3 +1,4 @@
+import { savePendingOrder } from "./_order-fulfillment.js";
 export async function handler(event) {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -61,6 +62,13 @@ export async function handler(event) {
     }
 
     const merchantOrderId = orderId || `HA_${Date.now()}`;
+    await savePendingOrder(merchantOrderId, {
+  name: customerName || "",
+  phone: customerPhone || "",
+  address: customerAddress || "",
+  items: itemLines.join(", "),
+  amount: subtotal + shipping
+}); 
     const payRes = await fetch("https://api.phonepe.com/apis/pg/checkout/v2/pay", {
       method: "POST",
       headers: {
