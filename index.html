@@ -123,7 +123,9 @@
     footer h4 { color: #F4C976; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin-bottom: 10px; }
     footer p, footer a { font-size: 0.9rem; color: #D2C2AA; text-decoration: none; }
     footer a { color: #F4C976; }
-    .footer-bottom { max-width: 1200px; margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.82rem; color: #A8967E; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-links button { background: none; border: none; color: #F4C976; font: inherit; font-size: 0.86rem; text-decoration: underline; cursor: pointer; padding: 0; }
+    .footer-bottom { max-width: 1200px; margin: 18px auto 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 0.82rem; color: #A8967E; }
     .cart-overlay { position: fixed; inset: 0; background: rgba(24, 16, 10, 0.62); z-index: 1000; display: none; justify-content: flex-end; }
     .cart-overlay.open { display: flex; }
     .cart-drawer { width: 100%; max-width: 450px; background: var(--bg-sand); height: 100%; display: flex; flex-direction: column; border-left: 2px solid var(--royal-gold); }
@@ -133,11 +135,17 @@
     .checkout-form { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-warm); display: flex; flex-direction: column; gap: 10px; }
     .checkout-form input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-warm); background: #FFFDF9; font: inherit; }
     .address-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .shipping-note { font-size: 0.78rem; color: var(--muted-brown); background: var(--bg-linen); border: 1px solid var(--border-warm); border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; }
     .cart-footer { padding: 16px 22px 20px; background: var(--bg-linen); border-top: 1px solid var(--border-warm); }
     .summary-row, .summary-total { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .summary-total { font-size: 1.2rem; font-weight: 800; color: var(--terracotta-dark); padding-top: 8px; border-top: 1px solid var(--border-warm); }
     .pay-actions { display: grid; gap: 10px; margin-top: 10px; }
     .btn-whatsapp { background: #236B3B; color: #FFF; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+    .policy-overlay { position: fixed; inset: 0; background: rgba(24, 16, 10, 0.7); z-index: 1100; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .policy-overlay.open { display: flex; }
+    .policy-modal { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; background: var(--bg-sand); border: 2px solid var(--royal-gold); border-radius: 20px; padding: 24px; color: var(--charcoal); }
+    .policy-modal h3 { font-size: 1.7rem; color: var(--terracotta-dark); margin-bottom: 10px; }
+    .policy-modal p { font-size: 0.92rem; color: var(--muted-brown); margin-bottom: 10px; }
     @media (max-width: 860px) { .hero-grid, .media-showcase-grid { grid-template-columns: 1fr; } nav.desktop-nav { display: none; } }
     @media (max-width: 480px) { .address-row-2 { grid-template-columns: 1fr; } }
     .jar-stage {
@@ -258,7 +266,7 @@
     <div class="section-header">
       <span class="section-kicker">Signature Collection • 350g Jars</span>
       <h2>Handcrafted Shekhawati Pickles</h2>
-      <p>Select your favourite traditional flavours below. Freshly packed in hygienic, leak-proof 350g jars. Free shipping above ₹499 (otherwise ₹50).</p>
+      <p>Select your favourite traditional flavours below. Freshly packed in hygienic, leak-proof 350g jars. Free shipping above ₹499 (otherwise ₹50) • Estimated delivery 3–5 business days.</p>
     </div>
     <div class="products-grid" id="catalog"></div>
   </section>
@@ -291,11 +299,17 @@
         <h4>Direct Orders &amp; Support</h4>
         <p>Phone / WhatsApp: <a href="https://wa.me/919929929209" target="_blank">+91 99299 29209</a></p>
         <p>Email: <a href="mailto:hamaraachar15@gmail.com">hamaraachar15@gmail.com</a></p>
-        <p>Pan-India Courier Delivery Available</p>
+        <p>Pan-India Courier Delivery (3–5 Business Days)</p>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Hamara Achar • Asli Shekhawati Swad. All Rights Reserved.</span>
+      <div class="footer-links">
+        <button type="button" onclick="openPolicy('shipping')">Shipping Policy</button>
+        <button type="button" onclick="openPolicy('refund')">Refund &amp; Replacement</button>
+        <button type="button" onclick="openPolicy('privacy')">Privacy Policy</button>
+        <button type="button" onclick="openPolicy('terms')">Terms</button>
+      </div>
       <span>PhonePe Payment Gateway</span>
     </div>
   </footer>
@@ -307,10 +321,14 @@
         <button onclick="toggleCart(false)" style="background:none;border:none;font-size:1.5rem;cursor:pointer;">✕</button>
       </div>
       <div class="cart-body">
+        <div class="shipping-note">
+          <strong>Shipping Terms:</strong> ₹499 या उससे अधिक के ऑर्डर पर <strong>Free Shipping</strong> (वरना ₹50)। डिलीवरी आमतौर पर <strong>3–5 कार्यदिवसों</strong> में होती है।
+        </div>
         <div id="cartItems"></div>
         <form class="checkout-form" id="checkoutForm">
           <input type="text" id="custName" required placeholder="पूरा नाम" />
           <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10 अंकों का फ़ोन नंबर" />
+          <input type="email" id="custEmail" placeholder="ईमेल (वैकल्पिक — ऑर्डर कन्फ़र्मेशन के लिए)" />
           <input type="text" id="custAddress1" required placeholder="एड्रेस लाइन 1 (मकान/फ्लैट नं., गली/मोहल्ला)" />
           <input type="text" id="custAddress2" placeholder="एड्रेस लाइन 2 (कॉलोनी/सेक्टर/शहर)" />
           <div class="address-row-2">
@@ -331,6 +349,16 @@
     </div>
   </div>
 
+  <div class="policy-overlay" id="policyOverlay" onclick="if(event.target===this)closePolicy()">
+    <div class="policy-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <h3 id="policyTitle">Policy</h3>
+        <button type="button" onclick="closePolicy()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;">✕</button>
+      </div>
+      <div id="policyBody"></div>
+    </div>
+  </div>
+
   <script>
     const PRODUCTS = [
       { id: "mango", name: "Aam ka achaar", kicker: "Shekhawati Classic", tag: "Shekhawati Classic", weight: "350g", price: 199, img: "aam.jpg", desc: "Sun-cured raw Rajasthani mangoes steeped in Kachi Ghani mustard oil with coarse saunf, kalonji, and methi." },
@@ -341,9 +369,35 @@
       { id: "kair", name: "Kair ka achaar", kicker: "Rajasthani Heirloom", tag: "Rajasthani Heirloom", weight: "350g", price: 299, img: "kair.jpg", desc: "Authentic desert kair berries cured with roasted Rajasthani spices and cold-pressed mustard oil." }
     ];
     const WHATSAPP_NUMBER = "919929929209";
+    const POLICIES = {
+      shipping: {
+        title: "Shipping Policy",
+        html: "<p>₹499 या उससे अधिक के ऑर्डर पर Free Shipping उपलब्ध है; कम राशि के ऑर्डर पर ₹50 शिपिंग शुल्क लगता है।</p><p>डिस्पैच के बाद आमतौर पर 3–5 कार्यदिवसों में डिलीवरी होती है। दूरदराज़ के पिनकोड या मौसम/कूरियर देरी पर थोड़ा अधिक समय लग सकता है।</p>"
+      },
+      refund: {
+        title: "Refund & Replacement Policy",
+        html: "<p>खाद्य सुरक्षा कारणों से खुले हुए या इस्तेमाल किए गए जार वापस नहीं लिए जाते।</p><p>यदि पार्सल लीक, डैमेज या गलत आइटम के साथ मिले, तो डिलीवरी के 24 घंटे के भीतर अनबॉक्सिंग फोटो/वीडियो के साथ hamaraachar15@gmail.com या WhatsApp पर संपर्क करें — हम रिप्लेसमेंट या रिफ़ंड का समाधान करेंगे।</p>"
+      },
+      privacy: {
+        title: "Privacy Policy",
+        html: "<p>आपका नाम, फ़ोन नंबर, वैकल्पिक ईमेल और डिलीवरी पता केवल ऑर्डर प्रोसेसिंग, शिपिंग और सपोर्ट के लिए उपयोग किया जाता है।</p><p>हम आपका डेटा तीसरे पक्ष को बेचते नहीं हैं।</p>"
+      },
+      terms: {
+        title: "Terms & Conditions",
+        html: "<p>सभी कीमतें INR में हैं और इनमें लागू कर शामिल हैं।</p><p>ऑनलाइन पेमेंट PhonePe के माध्यम से होता है; डिस्पैच से पहले का कैंसिलेशन सपोर्ट के ज़रिए अनुरोध करने पर देखा जाएगा।</p>"
+      }
+    };
     const cart = {};
 
     function toggleCart(open) { document.getElementById("cartOverlay").classList.toggle("open", open); }
+    function openPolicy(key) {
+      const p = POLICIES[key];
+      if (!p) return;
+      document.getElementById("policyTitle").textContent = p.title;
+      document.getElementById("policyBody").innerHTML = p.html;
+      document.getElementById("policyOverlay").classList.add("open");
+    }
+    function closePolicy() { document.getElementById("policyOverlay").classList.remove("open"); }
     function addToCart(id) { cart[id] = (cart[id] || 0) + 1; renderAll(); }
     function changeQty(id, delta) {
       const next = (cart[id] || 0) + delta;
@@ -427,6 +481,7 @@
       const { items } = getSummary();
       if (!items.length) return alert("पहले Basket में कम से कम एक जार जोड़ें।");
       const addrData = getAddressData();
+      const customerEmail = document.getElementById("custEmail").value.trim();
       const btn = document.getElementById("payPhonePeBtn");
       btn.disabled = true;
       btn.textContent = "PhonePe पर भेज रहे हैं...";
@@ -438,6 +493,8 @@
             items: items.map(({ id, qty }) => ({ id, qty })),
             customerName: document.getElementById("custName").value.trim(),
             customerPhone: document.getElementById("custPhone").value.trim(),
+            customerEmail,
+            email: customerEmail,
             customerAddress: addrData.fullAddress,
             addressLine1: addrData.addressLine1,
             addressLine2: addrData.addressLine2,
@@ -460,10 +517,11 @@
       if (!items.length) return alert("पहले Basket में आइटम जोड़ें।");
       const name = document.getElementById("custName").value.trim() || "-";
       const phone = document.getElementById("custPhone").value.trim() || "-";
+      const email = document.getElementById("custEmail").value.trim() || "-";
       const addrData = getAddressData();
       const lines = items.map((i) => `• ${i.name} × ${i.qty} = ₹${i.price * i.qty}`).join("\n");
       const msg = encodeURIComponent(
-        `नमस्ते हमारा अचार,\nऑर्डर:\n${lines}\nसबटोटल: ₹${subtotal}\nशिपिंग: ₹${shipping}\nकुल: ₹${total}\nनाम: ${name}\nफ़ोन: ${phone}\nपता लाइन 1: ${addrData.addressLine1 || "-"}\nपता लाइन 2: ${addrData.addressLine2 || "-"}\nपिनकोड: ${addrData.pincode || "-"}\nलैंडमार्क: ${addrData.landmark || "-"}`
+        `नमस्ते हमारा अचार,\nऑर्डर:\n${lines}\nसबटोटल: ₹${subtotal}\nशिपिंग: ₹${shipping}\nकुल: ₹${total}\nनाम: ${name}\nफ़ोन: ${phone}\nईमेल: ${email}\nपता लाइन 1: ${addrData.addressLine1 || "-"}\nपता लाइन 2: ${addrData.addressLine2 || "-"}\nपिनकोड: ${addrData.pincode || "-"}\nलैंडमार्क: ${addrData.landmark || "-"}`
       );
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
