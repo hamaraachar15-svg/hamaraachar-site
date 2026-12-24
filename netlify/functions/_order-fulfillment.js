@@ -72,6 +72,7 @@ export async function sendOrderToSheetAndNotify(orderData) {
             <li><strong>Items:</strong> ${orderData.items || ""}</li>
             <li><strong>Address:</strong> ${orderData.address || ""}, ${orderData.pincode || ""}</li>
           </ul>
+          <p><strong>Order Status:</strong> Accepted — Estimated delivery in <strong>3–7 business days</strong>.</p>
         `
       })
     });
